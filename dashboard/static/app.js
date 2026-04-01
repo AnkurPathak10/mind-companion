@@ -142,11 +142,10 @@ function drawAxisChart(canvas, data, config) {
   const ctx = canvas.getContext("2d");
   const dpr = window.devicePixelRatio || 1;
   const wrap = canvas.parentElement;
-  const isShort = wrap && wrap.classList.contains("chart-wrap-short");
   const isSquare = wrap && wrap.classList.contains("chart-wrap-square");
   const size = wrap ? Math.min(wrap.offsetWidth || 400, wrap.offsetHeight || 400) : 400;
-  const w = (isShort || isSquare) && wrap ? size : (wrap ? (wrap.offsetWidth || 600) : 600);
-  const h = (isShort || isSquare) && wrap ? size : (config.height || 140);
+  const w = isSquare && wrap ? size : (wrap ? (wrap.offsetWidth || 600) : 600);
+  const h = isSquare && wrap ? size : (wrap ? (wrap.offsetHeight || config.height || 140) : (config.height || 140));
 
   canvas.width  = w * dpr;
   canvas.height = h * dpr;

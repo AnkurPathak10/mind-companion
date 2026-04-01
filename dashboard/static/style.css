@@ -145,10 +145,29 @@ body {
 .grid {
   display: grid;
   gap: 1.125rem;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-areas:
+    "hr  hr  stress  stress  sleep  sleep  sleep  sleep  motion  motion  motion  motion"
+    "camera  camera  camera  camera  controls  controls  controls  devinfo  devinfo  devinfo  overall  overall";
 }
+.card-hr              { grid-area: hr; }
+.card-stress          { grid-area: stress; }
+.card-sleep           { grid-area: sleep; }
+.card-motion          { grid-area: motion; }
+.card-camera          { grid-area: camera; }
+.card-controls        { grid-area: controls; }
+.card-devinfo         { grid-area: devinfo; }
+.card-overall-stress  { grid-area: overall; }
+
 @media (max-width: 900px) {
-  .grid { grid-template-columns: repeat(2, 1fr); }
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-areas: none;
+  }
+  .card-hr, .card-stress, .card-sleep, .card-motion,
+  .card-camera, .card-controls, .card-devinfo, .card-overall-stress {
+    grid-area: auto;
+  }
 }
 @media (max-width: 500px) {
   .grid { grid-template-columns: 1fr; }
@@ -240,7 +259,7 @@ body {
 }
 .chart-wrap { overflow: hidden; }
 .chart-wrap-short {
-  aspect-ratio: 1;
+  aspect-ratio: 5 / 2;
   width: 100%;
 }
 .chart-wrap-short canvas { width: 100% !important; height: 100% !important; display: block; }
